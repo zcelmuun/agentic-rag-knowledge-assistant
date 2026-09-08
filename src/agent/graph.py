@@ -46,8 +46,8 @@ model = ChatAnthropic(
 agent = create_agent(model, tools=[search_guidebook, search_faq, search_web])
 
 
-def ask(question: str) -> str:
-    result = agent.invoke({"messages": [{"role": "user", "content": question}]})
+def ask(messages: list) -> str:
+    result = agent.invoke({"messages": messages})
     return result["messages"][-1].content
 
 

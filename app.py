@@ -22,7 +22,7 @@ if user_input:
 
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
-            answer = ask(user_input)
+            answer = ask(st.session_state.messages)
             st.markdown(answer)
 
     st.session_state.messages.append({"role": "assistant", "content": answer})
