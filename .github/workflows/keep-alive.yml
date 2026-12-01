@@ -1,4 +1,3 @@
-cat > .github/workflows/keep-alive.yml << 'EOF'
 name: keep-qdrant-alive
 on:
   schedule:
@@ -14,4 +13,3 @@ jobs:
           QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
         run: |
           curl -sf -H "api-key: $QDRANT_API_KEY" "$QDRANT_URL/collections"
-EOF
