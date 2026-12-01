@@ -1,3 +1,4 @@
+cat > .github/workflows/keep-alive.yml << 'EOF'
 name: keep-qdrant-alive
 on:
   schedule:
@@ -7,4 +8,10 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -sf -H "api-key: ${{ secrets.QDRANT_API_KEY }}" "${{ secrets.QDRANT_URL }}/collections"
+      - name: Ping Qdrant
+        env:
+          QDRANT_URL: ${{ secrets.QDRANT_URL }}
+          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
+        run: |
+          curl -sf -H "api-key: $QDRANT_API_KEY" "$QDRANT_URL/collections"
+EOF
