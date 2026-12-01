@@ -39,7 +39,7 @@ def search_web(query: str) -> str:
 
 
 model = ChatAnthropic(
-    model="claude-sonnet-4-5",
+    model="claude-sonnet-5-5",
     api_key=os.environ.get("ANTHROPIC_API_KEY")
 )
 
